@@ -9,5 +9,5 @@ return [
     
     'allowed_methods' => ['*'],
     'allowed_headers' => ['*'],
-    'supports_credentials' => true, // Quan trọng cho cookie-based auth
+    'supports_credentials' => true, 
 ];
