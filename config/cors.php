@@ -6,7 +6,7 @@ return [
     'allowed_origins' => [
         'http://localhost:5173',  // fe-attendee
         'http://localhost:5174',  // fe-organizer
-        'http://127.0.0.1:5173',  // fe-attendee
+        'fe-event-management-system-pi.vercel.app',  // fe-attendee
         'http://127.0.0.1:5174',  // fe-organizer
     ],
     
