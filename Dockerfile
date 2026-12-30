@@ -6,4 +6,5 @@ WORKDIR /app
 COPY . .
 RUN composer install --no-dev --optimize-autoloader
 ENV DB_CONNECTION=mysql
+ENV MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt
 CMD ["sh", "-c", "php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
