@@ -18,8 +18,6 @@ class EventSeeder extends Seeder
             return;
         }
 
-        DB::table('events')->where('organizer_id', $organizerId)->delete();
-
         $now = now();
         $events = [
             [
@@ -161,8 +159,17 @@ class EventSeeder extends Seeder
             'updated_at' => $now,
         ]), $events);
 
-        DB::table('events')->insert($events);
+        foreach ($events as $event) {
+            DB::table('events')->updateOrInsert(
+                [
+                    'organizer_id' => $organizerId,
+                    'title' => $event['title'],
+                ],
+                $event,
+            );
+        }
 
         $this->command->info('Seeded ' . count($events) . ' published events successfully.');
     }
 }
+
